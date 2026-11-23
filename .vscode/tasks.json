@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compilar App",
+      "type": "shell",
+      "command": "javac",
+      "args": [
+        "-cp",
+        ".;lib/mysql-connector-j-26.10.0.jar",
+        "src/App.java",
+        "-d",
+        "bin"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
