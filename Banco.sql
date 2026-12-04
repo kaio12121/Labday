@@ -1,3 +1,5 @@
+SET NAMES utf8mb4;
+
 DROP DATABASE IF EXISTS labday;
 
 CREATE DATABASE labday
@@ -124,12 +126,7 @@ END$$
 
 DELIMITER ;
 
-USE labday;
-
-SET FOREIGN_KEY_CHECKS = 0;
-TRUNCATE TABLE disciplinas;
-SET FOREIGN_KEY_CHECKS = 1;
-
+-- Disciplinas do campus Paulista
 INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Análise e Desenvolvimento de Sistemas', 'Análise e Desenvolvimento de Sistemas', 'Informática', 'Paulista');
 INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Arquitetura e Urbanismo', 'Arquitetura e Urbanismo', 'Engenharia', 'Paulista');
 INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Biomedicina', 'Biomedicina', 'Ciências', 'Paulista');
@@ -150,3 +147,50 @@ INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Farmác
 INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Física', 'Física', 'Física', 'Paulista');
 INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Química', 'Química', 'Ciências', 'Paulista');
 INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Sistemas de Informação', 'Sistemas de Informação', 'Informática', 'Paulista');
+
+-- Disciplinas do campus Mooca
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Análise e Desenvolvimento de Sistemas', 'Análise e Desenvolvimento de Sistemas', 'Informática', 'Mooca');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Arquitetura e Urbanismo', 'Arquitetura e Urbanismo', 'Engenharia', 'Mooca');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Biomedicina', 'Biomedicina', 'Ciências', 'Mooca');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Ciência da Computação', 'Ciência da Computação', 'Informática', 'Mooca');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Ciências Biológicas', 'Ciências Biológicas', 'Ciências', 'Mooca');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia Ambiental', 'Engenharia Ambiental', 'Ciências', 'Mooca');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia Biomédica', 'Engenharia Biomédica', 'Engenharia', 'Mooca');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia Civil', 'Engenharia Civil', 'Engenharia', 'Mooca');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia da Computação', 'Engenharia da Computação', 'Informática', 'Mooca');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia de Controle e Automação', 'Engenharia de Controle e Automação', 'Engenharia', 'Mooca');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia de Materiais', 'Engenharia de Materiais', 'Engenharia', 'Mooca');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia de Produção', 'Engenharia de Produção', 'Engenharia', 'Mooca');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia de Software', 'Engenharia de Software', 'Informática', 'Mooca');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia Elétrica', 'Engenharia Elétrica', 'Engenharia', 'Mooca');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia Mecânica', 'Engenharia Mecânica', 'Engenharia', 'Mooca');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia Química', 'Engenharia Química', 'Ciências', 'Mooca');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Farmácia', 'Farmácia', 'Ciências', 'Mooca');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Física', 'Física', 'Física', 'Mooca');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Química', 'Química', 'Ciências', 'Mooca');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Sistemas de Informação', 'Sistemas de Informação', 'Informática', 'Mooca');
+
+-- Disciplinas do campus Vila Olímpia
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Análise e Desenvolvimento de Sistemas', 'Análise e Desenvolvimento de Sistemas', 'Informática', 'Vila Olímpia');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Arquitetura e Urbanismo', 'Arquitetura e Urbanismo', 'Engenharia', 'Vila Olímpia');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Biomedicina', 'Biomedicina', 'Ciências', 'Vila Olímpia');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Ciência da Computação', 'Ciência da Computação', 'Informática', 'Vila Olímpia');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Ciências Biológicas', 'Ciências Biológicas', 'Ciências', 'Vila Olímpia');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia Ambiental', 'Engenharia Ambiental', 'Ciências', 'Vila Olímpia');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia Biomédica', 'Engenharia Biomédica', 'Engenharia', 'Vila Olímpia');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia Civil', 'Engenharia Civil', 'Engenharia', 'Vila Olímpia');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia da Computação', 'Engenharia da Computação', 'Informática', 'Vila Olímpia');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia de Controle e Automação', 'Engenharia de Controle e Automação', 'Engenharia', 'Vila Olímpia');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia de Materiais', 'Engenharia de Materiais', 'Engenharia', 'Vila Olímpia');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia de Produção', 'Engenharia de Produção', 'Engenharia', 'Vila Olímpia');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia de Software', 'Engenharia de Software', 'Informática', 'Vila Olímpia');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia Elétrica', 'Engenharia Elétrica', 'Engenharia', 'Vila Olímpia');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia Mecânica', 'Engenharia Mecânica', 'Engenharia', 'Vila Olímpia');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Engenharia Química', 'Engenharia Química', 'Ciências', 'Vila Olímpia');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Farmácia', 'Farmácia', 'Ciências', 'Vila Olímpia');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Física', 'Física', 'Física', 'Vila Olímpia');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Química', 'Química', 'Ciências', 'Vila Olímpia');
+INSERT INTO disciplinas (nome, curso, tipo_laboratorio, campus) VALUES ('Sistemas de Informação', 'Sistemas de Informação', 'Informática', 'Vila Olímpia');
+```[cite: 5]
+
+É só copiar esse bloco, colar no MySQL Workbench (e no seu arquivo `Banco.sql` do projeto) e clicar no ícone de raio para executar tudo de uma vez[cite: 11].
