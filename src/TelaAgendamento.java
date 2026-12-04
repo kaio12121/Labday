@@ -11,7 +11,6 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.util.List;
 
 public class TelaAgendamento extends JFrame {
 
@@ -29,7 +28,6 @@ public class TelaAgendamento extends JFrame {
     private AgendamentoDAO agendamentoDAO = new AgendamentoDAO();
     private UsuarioDAO usuarioDAO = new UsuarioDAO();
 
-    // Formatador padrão brasileiro (DD/MM/AAAA)
     private final DateTimeFormatter formatoBR = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private Usuario usuarioLogado;
     private int idSelecionado = -1;
@@ -120,13 +118,14 @@ public class TelaAgendamento extends JFrame {
                 }
             }
         });
-        
+
         btnAgendar.addActionListener(e -> salvarAgendamento());
         btnAtualizar.addActionListener(e -> atualizarAgendamento());
         btnExcluir.addActionListener(e -> excluirAgendamento());
         btnLimpar.addActionListener(e -> {
             idSelecionado = -1;
             tabelaAgendamentos.clearSelection();
+            txtData.setText(LocalDate.now().format(formatoBR));
         });
         btnSair.addActionListener(e -> {
             new TelaLogin().setVisible(true);
@@ -136,6 +135,7 @@ public class TelaAgendamento extends JFrame {
         atualizarTabelaAgendamentos();
         return painelPrincipal;
     }
+
     private JPanel criarAbaLaboratorios() {
         JPanel painel = new JPanel(new BorderLayout());
         String[] colunas = { "ID", "Nome", "Tipo", "Capacidade", "Campus", "Andar", "Sala", "Status" };
@@ -156,6 +156,7 @@ public class TelaAgendamento extends JFrame {
         painel.add(new JScrollPane(new JTable(modelo)), BorderLayout.CENTER);
         return painel;
     }
+
     private JPanel criarAbaDisciplinas() {
         JPanel painel = new JPanel(new BorderLayout());
         String[] colunas = { "ID", "Disciplina", "Curso", "Tipo de Laboratório", "Campus" };
@@ -175,6 +176,7 @@ public class TelaAgendamento extends JFrame {
         painel.add(new JScrollPane(new JTable(modelo)), BorderLayout.CENTER);
         return painel;
     }
+
     private void atualizarTabelaAgendamentos() {
         modeloAgendamentos.setRowCount(0);
         for (Agendamento ag : agendamentoDAO.listarTodos()) {
@@ -185,6 +187,17 @@ public class TelaAgendamento extends JFrame {
             });
         }
     }
+
+    private boolean validarDataFuturaOuHoje(LocalDate data) {
+        if (data.isBefore(LocalDate.now())) {
+            JOptionPane.showMessageDialog(this,
+                    "Não é possível agendar para uma data que já passou!",
+                    "Data Inválida", JOptionPane.WARNING_MESSAGE);
+            return false;
+        }
+        return true;
+    }
+
     private boolean validarLimiteHoras(LocalTime inicio, LocalTime fim) {
         long minutosPedidos = Duration.between(inicio, fim).toMinutes();
         int limiteMaximo = usuarioDAO.buscarLimiteMinutos(usuarioLogado.getPerfil());
@@ -203,9 +216,13 @@ public class TelaAgendamento extends JFrame {
         }
         return true;
     }
+
     private void salvarAgendamento() {
         try {
             LocalDate dataLocal = LocalDate.parse(txtData.getText().trim(), formatoBR);
+            if (!validarDataFuturaOuHoje(dataLocal))
+                return;
+
             LocalTime inicio = LocalTime.parse(txtHoraInicio.getText().trim());
             LocalTime fim = LocalTime.parse(txtHoraFim.getText().trim());
 
@@ -235,6 +252,7 @@ public class TelaAgendamento extends JFrame {
                     "Erro de Formato", JOptionPane.WARNING_MESSAGE);
         }
     }
+
     private void atualizarAgendamento() {
         if (idSelecionado == -1) {
             JOptionPane.showMessageDialog(this, "Selecione um agendamento na tabela primeiro!");
@@ -242,6 +260,9 @@ public class TelaAgendamento extends JFrame {
         }
         try {
             LocalDate dataLocal = LocalDate.parse(txtData.getText().trim(), formatoBR);
+            if (!validarDataFuturaOuHoje(dataLocal))
+                return;
+
             LocalTime inicio = LocalTime.parse(txtHoraInicio.getText().trim());
             LocalTime fim = LocalTime.parse(txtHoraFim.getText().trim());
 
@@ -272,6 +293,7 @@ public class TelaAgendamento extends JFrame {
                     "Erro de Formato", JOptionPane.WARNING_MESSAGE);
         }
     }
+
     private void excluirAgendamento() {
         if (idSelecionado == -1) {
             JOptionPane.showMessageDialog(this, "Selecione um agendamento na tabela para cancelar!");
